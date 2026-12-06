@@ -1,7 +1,14 @@
 name = "cloudflare-b2"
 
 workers_dev = true
-compatibility_date = "2023-09-04"
+# Workers Cache requires a 2026-05-01+ compatibility date; keep it current.
+compatibility_date = "2026-12-06"
+
+# B2 free accounts allow only 2,500 Class B reads per DAY per ACCOUNT.
+# Serve repeat views from the edge so they never reach B2.
+# cross_version_cache keeps cached images warm across deploys;
+# without it every deploy starts a cold cache and burns the budget.
+cache = { enabled = true, cross_version_cache = true }
 
 main = "index.js"
 
